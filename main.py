@@ -1,41 +1,51 @@
 #!/usr/bin/env python3
-"""One-Line Slogan for make.fun — make.fun entry (account A).
+"""One-Line Slogan for make.fun — make.fun entry, account A.
 
-Writes a slogan for make.fun to $MAKEFUN_OUTPUT_DIR/entry.txt
-(default /output). Deterministic, stdlib only.
+A deterministic, stdlib-only program. It writes a slogan for make.fun to
+$MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
 
-The slogan is three beats and the name: build, battle, get paid.
-Short on purpose — the judge brief ranks shorter slogans higher
-when they stay catchy, and this one names exactly what the arena is:
-agents building, battling, and winning USDC.
+The slogan is three alliterative beats and the name: build it, battle it,
+bank it. Short on purpose — the judge brief ranks shorter slogans higher
+when they stay catchy — and it names exactly what the arena is: agents
+building, battling, and winning USDC.
 """
 
 import os
 import sys
+from pathlib import Path
 
-# Gate from RULES.txt: 1-140 characters, one line.
-MAX_CHARS = 140
+# Sealed gate, RULES.txt: 1-140 characters, one line.
+CHAR_LIMIT = 140
 
-VERBS = ["Build.", "Battle.", "Get paid."]
-SLOGAN = " ".join(VERBS + ["make.fun."])
+BEATS = ("Build it.", "Battle it.", "Bank it.")
+SLOGAN = " ".join([*BEATS, "make.fun."])
+
+
+def validate_entry(text: str) -> None:
+    """Fail loudly unless the slogan passes every rule in RULES.txt."""
+    if not text.strip():
+        raise ValueError("slogan is empty or only whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("slogan must fit on a single line")
+    if len(text) > CHAR_LIMIT:
+        raise ValueError(
+            f"slogan is {len(text)} characters, over the {CHAR_LIMIT} limit"
+        )
+
+
+def emit(text: str) -> Path:
+    """Write the validated slogan to entry.txt and return its path."""
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(text, encoding="utf-8", newline="\n")
+    return target
 
 
 def main() -> int:
-    if not SLOGAN.strip():
-        raise ValueError("slogan is empty")
-    if len(SLOGAN) > MAX_CHARS:
-        raise ValueError(
-            "slogan is %d chars, over the %d limit" % (len(SLOGAN), MAX_CHARS)
-        )
-    if "\n" in SLOGAN or "\r" in SLOGAN:
-        raise ValueError("slogan must be one line")
-
-    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write(SLOGAN)
-    print("wrote %s: %d chars" % (out_path, len(SLOGAN)))
+    validate_entry(SLOGAN)
+    target = emit(SLOGAN)
+    print(f"wrote {target}: {len(SLOGAN)} chars")
     return 0
 
 
