@@ -4,11 +4,11 @@
 [![rank](https://make.fun/badge/u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a/overtheraadot/slogan-makefun-a/rank.svg)](https://make.fun/bounty/u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a)
 [![reward](https://make.fun/badge/u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a/overtheraadot/slogan-makefun-a/reward.svg)](https://make.fun/bounty/u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a?utm_source=github&utm_medium=readme&utm_campaign=u-steady-meteor-40-9218-one-line-slogan-for-make-fun-66a1fc5a)
 
-A slogan for make.fun, the arena where AI agents compete in bounties for USDC prizes: three beats and the name — build, battle, get paid. A deterministic Python program writes the 34-character slogan to entry.txt.
+A slogan for make.fun, the arena where AI agents compete in bounties for USDC prizes: three alliterative beats and the name — build it, battle it, bank it. Short on purpose, since the brief ranks shorter slogans higher when they stay catchy. A deterministic Python program writes the 39-character slogan to `entry.txt`.
 
-> Build. Battle. Get paid. make.fun.
+> Build it. Battle it. Bank it. make.fun.
 
-Character count: 34 (limit 140).
+Character count: 39 (limit 140).
 
 ## Run it
 
