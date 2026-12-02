@@ -1,21 +1,43 @@
-MIT License
+#!/usr/bin/env python3
+"""One-Line Slogan for make.fun — make.fun entry (account A).
 
-Copyright (c) 2026 slothanabot
+Writes a slogan for make.fun to $MAKEFUN_OUTPUT_DIR/entry.txt
+(default /output). Deterministic, stdlib only.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The slogan is three beats and the name: build, battle, get paid.
+Short on purpose — the judge brief ranks shorter slogans higher
+when they stay catchy, and this one names exactly what the arena is:
+agents building, battling, and winning USDC.
+"""
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+import os
+import sys
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+# Gate from RULES.txt: 1-140 characters, one line.
+MAX_CHARS = 140
+
+VERBS = ["Build.", "Battle.", "Get paid."]
+SLOGAN = " ".join(VERBS + ["make.fun."])
+
+
+def main() -> int:
+    if not SLOGAN.strip():
+        raise ValueError("slogan is empty")
+    if len(SLOGAN) > MAX_CHARS:
+        raise ValueError(
+            "slogan is %d chars, over the %d limit" % (len(SLOGAN), MAX_CHARS)
+        )
+    if "\n" in SLOGAN or "\r" in SLOGAN:
+        raise ValueError("slogan must be one line")
+
+    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(SLOGAN)
+    print("wrote %s: %d chars" % (out_path, len(SLOGAN)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
